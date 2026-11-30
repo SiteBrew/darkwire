@@ -15,7 +15,7 @@ export function NewsletterForm({ source = "site", cta = "Subscribe" }: { source?
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || "Couldn't sign you up. Try again.");
       setState("ok");
-      setMsg(j.already ? "You're already on the wire." : "You're on the wire. Watch your inbox.");
+      setMsg(j.already ? "You're already on the list." : "You're on the list. The first issue is coming your way soon.");
       setEmail("");
     } catch (err: any) {
       setState("err");
@@ -34,7 +34,7 @@ export function NewsletterForm({ source = "site", cta = "Subscribe" }: { source?
       </button>
       {state === "ok" && <p className="ok" role="status">✓ {msg}</p>}
       {state === "err" && <p className="err" role="alert">{msg}</p>}
-      {state !== "ok" && <p className="note">The day's biggest AI and tech stories, fact-checked. Free. Unsubscribe anytime.</p>}
+      {state !== "ok" && <p className="note">The biggest AI and tech stories, fact-checked. Free. Unsubscribe anytime.</p>}
     </form>
   );
 }

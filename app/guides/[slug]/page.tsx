@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { NewsletterForm } from "@/components/Newsletter";
 import { allGuides, guide } from "@/lib/guides";
 import { PRODUCTS } from "@/lib/products";
-import { SITE, SITE_URL } from "@/lib/site";
+import { SITE, SITE_URL, seoTitle } from "@/lib/site";
 
 export const generateStaticParams = () => allGuides().map((g) => ({ slug: g.slug }));
 export const dynamicParams = false;
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!g) return {};
   const url = `/guides/${g.slug}`;
   return {
-    title: g.title,
+    title: { absolute: seoTitle(g.title) },
     description: g.description,
     alternates: { canonical: url },
     openGraph: { type: "article", title: g.title, description: g.description, url, modifiedTime: g.updated, section: "Guides" },

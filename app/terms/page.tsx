@@ -14,7 +14,7 @@ export default function Terms() {
         <h2>Our content</h2>
         <p>DarkWire&apos;s text, graphics and branding belong to DarkWire Media. You&apos;re welcome to share links and short quotes with credit. Linked articles belong to their publishers.</p>
         <h2>Digital products</h2>
-        <p>Digital products are for your personal or internal business use and may not be resold or redistributed. Payments are processed securely by Stripe; DarkWire never sees or stores your card details. After checkout you get instant access to your download page, and we email you a link to it.</p>
+        <p>Digital products are for your personal or internal business use and may not be resold or redistributed. Payments are processed securely by Stripe; DarkWire never sees or stores your card details. After checkout you get instant access to your download page, which you can return to anytime.</p>
         <p>Because downloads are instant, sales are final. If a file doesn&apos;t work or isn&apos;t what was described, email support@darkwire-media.com and we&apos;ll fix it or refund you.</p>
         <h2>Links</h2>
         <p>We link to other websites for sourcing and reference. We&apos;re not responsible for their content.</p>

@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { guide } from "@/lib/guides";
-import { buyerFaq, product, PRODUCTS, SUPPORT_EMAIL } from "@/lib/products";
-import { SITE, SITE_URL } from "@/lib/site";
+import { buyerFaq, ORDER_EMAILS, product, PRODUCTS, SUPPORT_EMAIL } from "@/lib/products";
+import { seoTitle, SITE, SITE_URL } from "@/lib/site";
 
 export const generateStaticParams = () => PRODUCTS.map((p) => ({ slug: p.slug }));
 export const dynamicParams = false;
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = p.seoTitle || p.title;
   const description = p.seoDescription || p.blurb;
   return {
-    title: { absolute: `${title} | ${SITE.name}` },
+    title: { absolute: seoTitle(title) },
     description,
     alternates: { canonical: `/shop/${p.slug}` },
     openGraph: { type: "website", title, description, url: `/shop/${p.slug}`, images: p.hero ? [{ url: p.hero, width: 1000, height: 1000, alt: p.title }] : undefined },
@@ -71,6 +71,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <article>
+      {live && p.price ? (
+        <div className="buybar">
+          <div className="t">
+            <b>{p.title}</b>
+            <span>${p.price} · PDF · instant download</span>
+          </div>
+          <a className="btn solid" href={p.checkout} rel="noopener">
+            Get it <Icon name="arrow" />
+          </a>
+        </div>
+      ) : null}
       <section className="pdp-hero">
         <div className="wrap pdp-grid">
           <div className="pdp-art">
@@ -98,7 +109,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <li>Instant PDF download</li>
               {p.pages ? <li>{p.pages} pages · letter size</li> : null}
               <li>Secure checkout by Stripe</li>
-              <li>Download link emailed to you</li>
+              <li>{ORDER_EMAILS ? "Download link emailed to you" : "Lifetime download page"}</li>
             </ul>
           </div>
         </div>

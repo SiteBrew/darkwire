@@ -26,12 +26,12 @@ async function lookup(id: string): Promise<Res> {
 }
 
 const MSG: Record<string, [string, string]> = {
-  missing: ["Looking for your download?", "Open the link you were sent to after checkout. If you closed it, find the payment receipt from Stripe in your email and reply to it, and we'll send your download."],
-  invalid: ["That link doesn't look right.", "Open the page you were sent to right after checkout, or reply to your Stripe receipt email and we'll send your download."],
-  not_found: ["We couldn't find that order.", "Double-check the link from checkout, or reply to your Stripe receipt email and we'll sort it out."],
+  missing: ["Looking for your download?", "Open the link you were sent to after checkout. If you closed it, email support@darkwire-media.com with the email you used at checkout and we'll send your download."],
+  invalid: ["That link doesn't look right.", "Open the page you were sent to right after checkout, or email support@darkwire-media.com with the email you used at checkout and we'll send your download."],
+  not_found: ["We couldn't find that order.", "Double-check the link from checkout, or email support@darkwire-media.com with the email you used at checkout and we'll sort it out."],
   unpaid: ["Your payment is still processing.", "Give it a minute, then refresh this page. Some payment methods take a little longer to confirm."],
-  unknown_product: ["We found your order, but not the file.", "That's on us. Reply to your Stripe receipt email and we'll send your download right away."],
-  setup: ["Downloads are almost ready.", "We're finishing the setup on our end. Refresh in a few minutes, or reply to your Stripe receipt email."],
+  unknown_product: ["We found your order, but not the file.", "That's on us. Email support@darkwire-media.com and we'll send your download right away."],
+  setup: ["Downloads are almost ready.", "We're finishing the setup on our end. Refresh in a few minutes, or email support@darkwire-media.com."],
   stripe: ["We couldn't reach the payment system.", "Refresh this page in a moment. Your purchase is safe."],
 };
 

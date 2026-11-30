@@ -8,7 +8,7 @@ export const SITE = {
   short: "DarkWire",
   tagline: "The daily wire for AI & tech.",
   description:
-    "DarkWire Media is the daily wire for AI and tech: fact-checked news, launches, money moves and drama from 27 established newsrooms, plus plain-English guides. Every story names its sources.",
+    "DarkWire Media is the daily wire for AI and tech: fact-checked news, launches, money moves and drama from trusted newsrooms and companies' own announcements, plus plain-English guides and weekly security tips. Every story names its sources.",
   handle: "@darkwire.media",
 };
 
@@ -27,5 +27,28 @@ export const DESKS: Record<string, { label: string; tag: string; color: string; 
   lockdown: { label: "Lockdown Wednesday", tag: "LOCKDOWN", color: "#00D9FF", blurb: "Every Wednesday: one simple security habit that makes you harder to hack, step by step." },
   archive: { label: "Archive", tag: "ARCHIVE", color: "#00D9FF", blurb: "True, surprising facts from tech history." },
 };
+
+/** Search-friendly page titles per desk. */
+export const DESK_SEO: Record<string, string> = {
+  breaking: "Breaking AI & Tech News",
+  launch: "New AI Models, Products & Gadgets",
+  drama: "Tech Drama: Lawsuits, Feuds & Shake-Ups",
+  policy: "AI Policy & Tech Law News",
+  money: "AI Funding, Deals & Earnings News",
+  research: "AI Research News, Explained",
+  security: "Cybersecurity News: Hacks, Breaches & Scams",
+  hardware: "Chips, GPUs & Gadget News",
+  win: "Good News in AI & Tech",
+  decoded: "AI Concepts Explained Simply",
+  lockdown: "Lockdown Wednesday: Weekly Security Tips",
+  archive: "Tech History: True Stories",
+};
+
+/** Keeps titles inside what Google shows (~60 characters): full brand when it fits, short brand next, else the title alone. */
+export function seoTitle(t: string) {
+  if (t.length + 17 <= 62) return `${t} | ${SITE.name}`;
+  if (t.length + 11 <= 62) return `${t} | ${SITE.short}`;
+  return t;
+}
 
 export const deskOf = (key: string) => DESKS[key] || { label: key, tag: key.toUpperCase(), color: "#00D9FF", blurb: "" };

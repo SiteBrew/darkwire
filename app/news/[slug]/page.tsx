@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { NewsletterForm } from "@/components/Newsletter";
 import { DeskTag, StoryCard } from "@/components/StoryCard";
 import { fmtDate, getFeed, getStory, REVALIDATE, type Story } from "@/lib/feed";
-import { deskOf, SITE, SITE_URL } from "@/lib/site";
+import { deskOf, seoTitle, SITE, SITE_URL } from "@/lib/site";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const desc = (s.dek || s.summary).slice(0, 158);
   const url = `/news/${s.slug}`;
   return {
-    title: s.headline,
+    title: { absolute: seoTitle(s.headline) },
     description: desc,
     alternates: { canonical: url },
     openGraph: { type: "article", title: s.headline, description: desc, url, publishedTime: s.published, section: deskOf(s.desk).label, images: s.og ? [{ url: s.og, width: 1200, height: 630, alt: s.headline }] : undefined },

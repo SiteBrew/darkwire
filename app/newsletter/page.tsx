@@ -4,7 +4,7 @@ import { NewsletterForm } from "@/components/Newsletter";
 
 export const metadata: Metadata = {
   title: "The DarkWire Newsletter: AI & Tech News by Email",
-  description: "The day's biggest AI and tech stories in one short email: fact-checked, sourced and free. Plus first access to new guides and playbooks.",
+  description: "The biggest AI and tech stories in one short email: fact-checked, sourced and free. Plus weekly security tips and first access to new guides and playbooks.",
   alternates: { canonical: "/newsletter" },
 };
 
@@ -17,7 +17,7 @@ export default function Newsletter() {
           <h1>
             The wire, in your <span className="cyan">inbox.</span>
           </h1>
-          <p>One short email with the AI and tech stories that actually matter. Every story checked against the reporting and linked to its sources. Free, and you can unsubscribe in one click.</p>
+          <p>One short email with the AI and tech stories that actually matter. Every story checked against the reporting and linked to its sources. Free, and you can unsubscribe in one click. The first issues go out soon: sign up now to get them.</p>
         </div>
       </section>
       <section className="section">
@@ -26,7 +26,7 @@ export default function Newsletter() {
             <div>
               <h2>What you get</h2>
               <ul style={{ color: "var(--soft)", marginTop: 16, paddingLeft: 20, display: "grid", gap: 8 }}>
-                <li>The day&apos;s biggest launches, money moves and drama</li>
+                <li>The biggest launches, money moves and drama</li>
                 <li>Why it matters, in a sentence or two</li>
                 <li>Sources on every story</li>
                 <li>New guides and playbooks before anyone else</li>

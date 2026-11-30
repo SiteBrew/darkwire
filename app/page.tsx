@@ -10,7 +10,6 @@ import { PRODUCTS } from "@/lib/products";
 
 export const revalidate = 300;
 
-const SHOWN_DESKS = ["breaking", "launch", "money", "drama", "policy", "security", "lockdown", "decoded"];
 
 export default async function Home() {
   const { stories } = await getFeed();
@@ -18,6 +17,14 @@ export default async function Home() {
   const latest = rest.slice(0, 6);
   const guides = allGuides().slice(0, 3);
   const deskCounts = stories.reduce<Record<string, number>>((a, s) => ((a[s.desk] = (a[s.desk] || 0) + 1), a), {});
+  // The busiest desks, plus Lockdown Wednesday (the weekly security series) even before its first post
+  const shownDesks = [
+    ...Object.keys(DESKS)
+      .filter((k) => k !== "lockdown" && deskCounts[k])
+      .sort((a, b) => deskCounts[b] - deskCounts[a])
+      .slice(0, 7),
+    "lockdown",
+  ];
 
   return (
     <>
@@ -40,7 +47,7 @@ export default async function Home() {
             <div className="stats">
               <div>
                 <b>27</b>
-                <span>Newsrooms</span>
+                <span>Sources</span>
               </div>
               <div>
                 <b>100%</b>
@@ -104,14 +111,14 @@ export default async function Home() {
             </div>
           </div>
           <div className="desks">
-            {SHOWN_DESKS.map((k) => (
+            {shownDesks.map((k) => (
               <Link key={k} href={`/desk/${k}`} className="desk">
                 <span className="tag" style={{ color: DESKS[k].color, alignSelf: "flex-start" }}>
                   {DESKS[k].tag}
                 </span>
                 <b>{DESKS[k].label}</b>
                 <p>{DESKS[k].blurb}</p>
-                <span className="meta">{deskCounts[k] ? `${deskCounts[k]} ${deskCounts[k] === 1 ? "story" : "stories"}` : "Open the desk"} →</span>
+                <span className="meta">{deskCounts[k] ? `${deskCounts[k]} ${deskCounts[k] === 1 ? "story" : "stories"}` : k === "lockdown" ? "New every Wednesday" : "Open the desk"} →</span>
               </Link>
             ))}
           </div>
@@ -132,7 +139,7 @@ export default async function Home() {
           <div className="verify">
             <div className="step">
               <b>Real newsrooms only</b>
-              <p>We read 27 established outlets and companies&apos; own announcements. Never rumor accounts or anonymous posts.</p>
+              <p>We follow 27 sources: established newsrooms plus companies&apos; own announcements. Never rumor accounts or anonymous posts.</p>
             </div>
             <div className="step">
               <b>Facts from the article</b>
@@ -215,7 +222,7 @@ export default async function Home() {
             <div>
               <div className="kicker">The newsletter</div>
               <h2>Get the wire in your inbox.</h2>
-              <p>The day&apos;s biggest AI and tech stories in one short email, fact-checked and sourced. Plus first access to new guides and playbooks.</p>
+              <p>The biggest AI and tech stories in one short email, fact-checked and sourced. Plus first access to new guides and playbooks. Join now and you&apos;ll get the very first issue.</p>
             </div>
             <NewsletterForm source="home" />
           </div>

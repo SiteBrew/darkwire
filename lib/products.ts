@@ -22,10 +22,12 @@ export type Product = {
 };
 
 export const SUPPORT_EMAIL = "support@darkwire-media.com";
+// Flip on (NEXT_PUBLIC_ORDER_EMAILS=1 in Vercel) once the order email is live, so the site promises it.
+export const ORDER_EMAILS = process.env.NEXT_PUBLIC_ORDER_EMAILS === "1";
 
 // Questions every buyer has, answered the same way on every product page
 const BUY_FAQ = (pages: number) => [
-  { q: "How do I get the PDF?", a: "Right after checkout you land on your download page with a button to download the PDF. We also email you a link to that page so you can download it again anytime, on any device." },
+  { q: "How do I get the PDF?", a: ORDER_EMAILS ? "Right after checkout you land on your download page with a button to download the PDF. We also email you a link to that page so you can download it again anytime, on any device." : `Right after checkout you land on your download page with a button to download the PDF. Bookmark that page: it works anytime, on any device. Lost it? Email ${SUPPORT_EMAIL} with the email you used at checkout and we'll send it.` },
   { q: "What format is it?", a: `A ${pages}-page, letter-size PDF. It reads well on a phone, tablet or computer, and prints cleanly in color or black and white.` },
   { q: "Is checkout secure?", a: "Yes. Payment is handled by Stripe, so DarkWire never sees or stores your card details." },
   { q: "What if something's wrong with my file?", a: `Email ${SUPPORT_EMAIL} and we'll make it right. Because downloads are instant, sales are final, but if a file doesn't work or isn't what we described, we'll fix it or refund you.` },
@@ -48,7 +50,7 @@ export const PRODUCTS: Product[] = [
       "Guardrails, plus the daily check that catches what breaks",
       "Build your first agent in a weekend, with copy-paste prompt templates",
     ],
-    seoTitle: "The AI Autopilot Playbook: Run a Business With AI Agents (PDF)",
+    seoTitle: "AI Autopilot Playbook: Run a Business With AI Agents",
     seoDescription: "How one person runs a news brand, an online shop and social accounts with a crew of AI agents. The real setup, guardrails, what breaks, and a weekend plan with prompt templates. 30-page PDF.",
     hero: "/shop/hero/ai-autopilot-playbook.jpg",
     chapters: ["One person, a crew of agents", "The crew model", "The stack", "Case study: a fact-checked news brand", "Case study: a printables shop", "Case study: local business marketing", "Guardrails", "What breaks (and how to catch it)", "Your first agent in a weekend", "Templates"],
@@ -80,7 +82,7 @@ export const PRODUCTS: Product[] = [
       "A 4-week content calendar and 20 post ideas",
       "A 30-day plan, guardrails and a one-page AI policy for your team",
     ],
-    seoTitle: "AI for Small Business: Starter Kit With 12 Workflows (PDF)",
+    seoTitle: "AI for Small Business: Starter Kit + 12 Workflows",
     seoDescription: "A plain-English AI starter kit for small business owners: which tools are worth it, a 30-minute setup, and 12 copy-paste workflows for reviews, email, social posts, job ads and more. 27-page PDF.",
     hero: "/shop/hero/ai-for-small-business.jpg",
     chapters: ["Start here", "Choosing your tools", "Set up in 30 minutes", "12 workflows that save hours", "Marketing kit", "Guardrails", "Your 30-day plan", "Templates"],
@@ -112,7 +114,7 @@ export const PRODUCTS: Product[] = [
       "Read statistics and charts without getting fooled",
       "5 printable cards, including a scam-call card and a family safe-word card",
     ],
-    seoTitle: "The Fact-Check Field Guide: Spot Fakes, Deepfakes and Scams (PDF)",
+    seoTitle: "Fact-Check Field Guide: Spot Fakes, Deepfakes & Scams",
     seoDescription: "DarkWire's fact-checking method as a printable guide: check news, AI images, deepfakes, fake screenshots, statistics and scam calls in minutes. Includes 5 cut-out cards. 32-page PDF.",
     hero: "/shop/hero/fact-check-field-guide.jpg",
     chapters: ["The method", "Checking a news story", "Images", "Video and audio", "Screenshots", "Numbers and statistics", "Scams", "The toolkit", "The cards"],

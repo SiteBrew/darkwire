@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StoryCard } from "@/components/StoryCard";
 import { getFeed, REVALIDATE } from "@/lib/feed";
-import { DESKS } from "@/lib/site";
+import { Follow } from "@/components/Follow";
+import { allGuides } from "@/lib/guides";
+import { DESK_SEO, DESKS, seoTitle } from "@/lib/site";
 
 export const revalidate = 300;
 export const generateStaticParams = () => Object.keys(DESKS).map((desk) => ({ desk }));
@@ -12,7 +14,14 @@ export async function generateMetadata({ params }: { params: Promise<{ desk: str
   const { desk } = await params;
   const d = DESKS[desk];
   if (!d) return {};
-  return { title: `${d.label}: AI & Tech News`, description: `${d.blurb} Fact-checked by DarkWire Media.`, alternates: { canonical: `/desk/${desk}` } };
+  const { stories } = await getFeed();
+  const empty = !stories.some((s) => s.desk === desk);
+  return {
+    title: { absolute: seoTitle(DESK_SEO[desk] || `${d.label}: AI & Tech News`) },
+    description: `${d.blurb} Fact-checked by DarkWire Media.`,
+    alternates: { canonical: `/desk/${desk}` },
+    ...(empty ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 export default async function Desk({ params }: { params: Promise<{ desk: string }> }) {
@@ -21,6 +30,8 @@ export default async function Desk({ params }: { params: Promise<{ desk: string 
   if (!d) notFound();
   const { stories } = await getFeed();
   const mine = stories.filter((s) => s.desk === desk);
+  const securityish = ["lockdown", "security"].includes(desk);
+  const related = mine.length ? [] : allGuides().filter((g) => (securityish ? /scam|fact-check|images/.test(g.slug) : true)).slice(0, 2);
   return (
     <>
       <section className="page-head">
@@ -44,8 +55,31 @@ export default async function Desk({ params }: { params: Promise<{ desk: string 
               ))}
             </div>
           ) : (
-            <div className="empty">
-              Nothing on this desk yet. <Link href="/news" className="cyan">See the whole wire →</Link>
+            <div className="empty empty-desk">
+              {desk === "lockdown" ? (
+                <>
+                  <b>A new lesson drops every Wednesday.</b>
+                  <span>One simple security habit every week, step by step. Follow DarkWire and turn on notifications so you don&apos;t miss it.</span>
+                  <Follow />
+                </>
+              ) : (
+                <span>
+                  Nothing on this desk yet. <Link href="/news" className="cyan">See the whole wire →</Link>
+                </span>
+              )}
+              {related.length > 0 && (
+                <span>
+                  Start with a free guide:{" "}
+                  {related.map((g, i) => (
+                    <span key={g.slug}>
+                      {i > 0 ? " · " : ""}
+                      <Link href={`/guides/${g.slug}`} className="cyan">
+                        {g.title}
+                      </Link>
+                    </span>
+                  ))}
+                </span>
+              )}
             </div>
           )}
         </div>
