@@ -10,7 +10,7 @@ import { PRODUCTS } from "@/lib/products";
 
 export const revalidate = 300;
 
-const SHOWN_DESKS = ["breaking", "launch", "money", "drama", "policy", "security", "research", "decoded"];
+const SHOWN_DESKS = ["breaking", "launch", "money", "drama", "policy", "security", "lockdown", "decoded"];
 
 export default async function Home() {
   const { stories } = await getFeed();
