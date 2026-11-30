@@ -75,7 +75,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="buybar">
           <div className="t">
             <b>{p.title}</b>
-            <span>${p.price} · PDF · instant download</span>
+            <span>${p.price} · instant PDF</span>
           </div>
           <a className="btn solid" href={p.checkout} rel="noopener">
             Get it <Icon name="arrow" />
