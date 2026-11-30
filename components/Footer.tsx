@@ -46,6 +46,7 @@ export function Footer() {
               <li><Link href="/about">How we verify</Link></li>
               <li><Link href="/privacy">Privacy</Link></li>
               <li><Link href="/terms">Terms</Link></li>
+              <li><Link href="/data-deletion">Data deletion</Link></li>
               <li><a href="/feed.xml">RSS feed</a></li>
               <li><a href={`mailto:${SUPPORT_EMAIL}`}>Contact &amp; support</a></li>
             </ul>

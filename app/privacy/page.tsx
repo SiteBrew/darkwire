@@ -8,7 +8,7 @@ export default function Privacy() {
       <div className="wrap prose">
         <div className="kicker">Legal</div>
         <h1 style={{ fontSize: "clamp(34px,5vw,56px)", lineHeight: 1.05, letterSpacing: "-0.04em", fontWeight: 900 }}>Privacy Policy</h1>
-        <p className="meta">Last updated November 13, 2026</p>
+        <p className="meta">Last updated November 30, 2026</p>
         <p>DarkWire Media (&quot;we&quot;) runs this website. This page explains what we collect and why. Short version: we collect as little as possible and never sell it.</p>
         <h2>What we collect</h2>
         <ul>
@@ -24,6 +24,9 @@ export default function Privacy() {
         <p>The site is hosted by Vercel. We use Vercel Web Analytics to count visits and see which pages people read. It doesn&apos;t use cookies and doesn&apos;t identify you personally. Newsletter sign-ups are stored securely and will be managed with an email service provider, which processes your email only to deliver the newsletter. If you buy a digital product, Stripe handles your payment details; we never see your card number. We use the email address from your order only to send you your download link and help with that order.</p>
         <h2>Your choices</h2>
         <p>Every newsletter email has a one-click unsubscribe link. To have your email deleted from our list entirely, email support@darkwire-media.com or message us on Instagram (@darkwire.media) and we&apos;ll remove it.</p>
+        <h2>Our social media apps</h2>
+        <p>DarkWire uses its own publishing tool, connected through the official Meta (Facebook and Instagram), TikTok, YouTube and Bluesky APIs, to post DarkWire&apos;s stories to DarkWire&apos;s own accounts and to read the basic statistics on those posts (like reach and likes). It only acts on accounts we own. It doesn&apos;t log you in, doesn&apos;t collect information from your social media accounts, and doesn&apos;t sell or share anything it receives. Access keys for our accounts are stored privately and used only to publish and measure our own posts.</p>
+        <p>To ask us to delete any information we hold about you, see <a href="/data-deletion">data deletion</a>.</p>
         <h2>Children</h2>
         <p>This site isn&apos;t directed at children under 13, and we don&apos;t knowingly collect their information.</p>
         <h2>Changes</h2>
