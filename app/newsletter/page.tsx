@@ -3,7 +3,7 @@ import { Follow } from "@/components/Follow";
 import { NewsletterForm } from "@/components/Newsletter";
 
 export const metadata: Metadata = {
-  title: "The DarkWire Newsletter: AI & Tech News by Email",
+  title: "The AI & Tech News Newsletter",
   description: "The biggest AI and tech stories in one short email: fact-checked, sourced and free. Plus weekly security tips and first access to new guides and playbooks.",
   alternates: { canonical: "/newsletter" },
 };

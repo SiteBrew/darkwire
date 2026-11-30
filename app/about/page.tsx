@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Follow } from "@/components/Follow";
 
 export const metadata: Metadata = {
-  title: "How We Verify: DarkWire's Fact-Checking Rules",
+  title: "How We Verify: Our Fact-Checking Rules",
   description: "How every DarkWire story gets checked: established newsrooms only, facts from the actual reporting, two sources for drama and politics, every line checked twice, sources named.",
   alternates: { canonical: "/about" },
 };
