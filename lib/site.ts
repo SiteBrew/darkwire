@@ -24,7 +24,7 @@ export const DESKS: Record<string, { label: string; tag: string; color: string; 
   hardware: { label: "Hardware", tag: "HARDWARE", color: "#00D9FF", blurb: "Chips, GPUs, phones, robots, cars and gadgets." },
   win: { label: "Win", tag: "WIN", color: "#00D9FF", blurb: "Good news: tech helping medicine, science, accessibility and underdogs." },
   decoded: { label: "Decoded", tag: "DECODED", color: "#00D9FF", blurb: "The concepts behind the headlines, explained so anyone gets it." },
-  lockdown: { label: "Lockdown Saturday", tag: "LOCKDOWN", color: "#00D9FF", blurb: "Every Saturday: one simple security habit that makes you harder to hack, step by step." },
+  lockdown: { label: "Lockdown Wednesday", tag: "LOCKDOWN", color: "#00D9FF", blurb: "Every Wednesday: one simple security habit that makes you harder to hack, step by step." },
   archive: { label: "Archive", tag: "ARCHIVE", color: "#00D9FF", blurb: "True, surprising facts from tech history." },
 };
 
