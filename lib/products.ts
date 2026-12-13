@@ -96,7 +96,7 @@ export const PRODUCTS: Product[] = [
       { q: "Which AI tool do I need?", a: "Any major chatbot works: ChatGPT, Claude, Gemini or Copilot. Chapter 2 helps you pick one and explains what to look for in a business plan." },
       { q: "Is it technical?", a: "Not at all. Everything is plain English, and every workflow is a prompt you copy, paste and fill in. No code, no setup beyond your chatbot." },
     ],
-    guides: ["how-to-write-better-ai-prompts", "ai-glossary"],
+    guides: ["how-to-use-ai-in-your-small-business", "how-to-write-better-ai-prompts", "ai-glossary"],
   },
   {
     slug: "fact-check-field-guide",
@@ -128,7 +128,7 @@ export const PRODUCTS: Product[] = [
       { q: "How is this different from your free guides?", a: "The free guides cover single topics. The Field Guide is the full method in one place, with deeper chapters on video, statistics and scams, a toolkit of free tools, and five printable cards." },
       { q: "Can I print the cards for my family or class?", a: "Yes. Print as many copies as you like for your own household, classroom or team. Please don't resell or repost the PDF." },
     ],
-    guides: ["how-to-fact-check-a-tech-story", "how-to-spot-ai-generated-images", "ai-voice-clone-scams"],
+    guides: ["how-to-tell-if-a-text-is-a-scam", "how-to-spot-a-deepfake-video", "how-to-spot-ai-generated-images", "ai-voice-clone-scams", "how-to-fact-check-a-tech-story"],
   },
 ];
 
