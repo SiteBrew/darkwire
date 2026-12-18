@@ -35,6 +35,39 @@ const BUY_FAQ = (pages: number) => [
 
 export const PRODUCTS: Product[] = [
   {
+    slug: "scam-proof-family-guide",
+    title: "The Scam-Proof Family Guide",
+    blurb: "One afternoon, one plan, the whole family protected: voice-clone calls, fake officials, text scams, crypto and romance scams, and sextortion, with cut-out cards and a first-hour checklist.",
+    kind: "Family guide · PDF",
+    price: 15,
+    pages: 37,
+    image: "/shop/scam-proof-family-guide.jpg",
+    status: "live",
+    checkout: "https://buy.stripe.com/eVqaEYehc8wIc845RI9R603",
+    bullets: [
+      "A 30-minute family safety plan: safe word, call-back rule, money pause, and a script for the conversation",
+      "Voice clones, fake officials, bank and tech-support scams, toll texts, crypto ATMs and romance scams",
+      "Protecting teens from sextortion and parents from fraud, without the lecture",
+      "A first-hour checklist and 5 printable cards for the fridge, the wallet and the phone",
+    ],
+    seoTitle: "Scam-Proof Family Guide: Stop Voice-Clone & AI Scams",
+    seoDescription: "A family plan against today's scams: AI voice-clone calls, fake bank and government calls, toll texts, crypto and romance scams, and teen sextortion. Safe-word setup, first-hour checklist and 5 printable cards. 37-page PDF.",
+    hero: "/shop/hero/scam-proof-family-guide.jpg",
+    chapters: ["Why scams work on smart people", "The family safety plan", "Voice clones and fake emergencies", "Fake officials, fake banks, fake tech support", "Texts, links and QR codes", "Money scams: investing, crypto and romance", "Kids and teens", "Parents and grandparents", "Lock down accounts and identity", "If it happens: the first hour", "The cards"],
+    forWho: ["Families who want one simple plan that protects everyone, from teens to grandparents", "Adult kids worried about their parents getting a fake emergency call", "Parents who want to talk to their teens about sextortion and online scams"],
+    previews: [
+      { src: "/shop/preview/scam-proof-family-guide-1.jpg", alt: "Table of contents" },
+      { src: "/shop/preview/scam-proof-family-guide-2.jpg", alt: "The family safety plan: safe word and call-back rule" },
+      { src: "/shop/preview/scam-proof-family-guide-3.jpg", alt: "Printable cards: hang up, look it up, call back" },
+    ],
+    faq: [
+      { q: "How is this different from the Fact-Check Field Guide?", a: "The Field Guide teaches you to check news, images and video. The Family Guide is a protection plan: it sets up rules and settings that stop scams before they start, for every generation in the family, and walks you through the first hour if one gets through." },
+      { q: "Can I print the cards for my family?", a: "Yes. Print as many copies as you like for your own family, classroom or community group. Please don't resell or repost the PDF." },
+      { q: "Where does the advice come from?", a: "Official guidance and data from the FTC, the FBI, the Department of Justice, NCMEC and AARP's Fraud Watch Network, checked in December 2026. The sources are listed at the back." },
+    ],
+    guides: ["ai-voice-clone-scams", "how-to-tell-if-a-text-is-a-scam"],
+  },
+  {
     slug: "ai-autopilot-playbook",
     title: "The AI Autopilot Playbook",
     blurb: "How one person runs a news brand, an online shop and a stack of social accounts with a crew of AI agents. The real setup, the rules that keep it safe, and what breaks.",
@@ -129,39 +162,6 @@ export const PRODUCTS: Product[] = [
       { q: "Can I print the cards for my family or class?", a: "Yes. Print as many copies as you like for your own household, classroom or team. Please don't resell or repost the PDF." },
     ],
     guides: ["how-to-tell-if-a-text-is-a-scam", "how-to-spot-a-deepfake-video", "how-to-spot-ai-generated-images", "ai-voice-clone-scams", "how-to-fact-check-a-tech-story"],
-  },
-  {
-    slug: "scam-proof-family-guide",
-    title: "The Scam-Proof Family Guide",
-    blurb: "One afternoon, one plan, the whole family protected: voice-clone calls, fake officials, text scams, crypto and romance scams, and sextortion, with cut-out cards and a first-hour checklist.",
-    kind: "Family guide · PDF",
-    price: 15,
-    pages: 37,
-    image: "/shop/scam-proof-family-guide.jpg",
-    // Goes live once the Stripe payment link is pasted here and status is set to "live".
-    status: "soon",
-    bullets: [
-      "A 30-minute family safety plan: safe word, call-back rule, money pause, and a script for the conversation",
-      "Voice clones, fake officials, bank and tech-support scams, toll texts, crypto ATMs and romance scams",
-      "Protecting teens from sextortion and parents from fraud, without the lecture",
-      "A first-hour checklist and 5 printable cards for the fridge, the wallet and the phone",
-    ],
-    seoTitle: "Scam-Proof Family Guide: Stop Voice-Clone & AI Scams",
-    seoDescription: "A family plan against today's scams: AI voice-clone calls, fake bank and government calls, toll texts, crypto and romance scams, and teen sextortion. Safe-word setup, first-hour checklist and 5 printable cards. 37-page PDF.",
-    hero: "/shop/hero/scam-proof-family-guide.jpg",
-    chapters: ["Why scams work on smart people", "The family safety plan", "Voice clones and fake emergencies", "Fake officials, fake banks, fake tech support", "Texts, links and QR codes", "Money scams: investing, crypto and romance", "Kids and teens", "Parents and grandparents", "Lock down accounts and identity", "If it happens: the first hour", "The cards"],
-    forWho: ["Families who want one simple plan that protects everyone, from teens to grandparents", "Adult kids worried about their parents getting a fake emergency call", "Parents who want to talk to their teens about sextortion and online scams"],
-    previews: [
-      { src: "/shop/preview/scam-proof-family-guide-1.jpg", alt: "Table of contents" },
-      { src: "/shop/preview/scam-proof-family-guide-2.jpg", alt: "The family safety plan: safe word and call-back rule" },
-      { src: "/shop/preview/scam-proof-family-guide-3.jpg", alt: "Printable cards: hang up, look it up, call back" },
-    ],
-    faq: [
-      { q: "How is this different from the Fact-Check Field Guide?", a: "The Field Guide teaches you to check news, images and video. The Family Guide is a protection plan: it sets up rules and settings that stop scams before they start, for every generation in the family, and walks you through the first hour if one gets through." },
-      { q: "Can I print the cards for my family?", a: "Yes. Print as many copies as you like for your own family, classroom or community group. Please don't resell or repost the PDF." },
-      { q: "Where does the advice come from?", a: "Official guidance and data from the FTC, the FBI, the Department of Justice, NCMEC and AARP's Fraud Watch Network, checked in December 2026. The sources are listed at the back." },
-    ],
-    guides: ["ai-voice-clone-scams", "how-to-tell-if-a-text-is-a-scam", "how-to-spot-a-deepfake-video"],
   },
 ];
 
