@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { setCart, useCart } from "@/lib/cart";
-import { FREE_OVER, merch, priceOf, shippingFor, subtotalOf, usd } from "@/lib/merch";
+import { FREE_OVER, merch, priceOf, shippingFor, subtotalOf, usd, coverOf, photosOf } from "@/lib/merch";
 import { Qty } from "./MerchBuy";
 
 export function CartLink() {
@@ -69,7 +69,7 @@ export function CartView() {
             <li key={`${i.slug}-${i.size || ""}`}>
               <Link href={`/merch/${p.slug}`} className="mimg" tabIndex={-1} aria-hidden="true">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image} alt="" width={p.w} height={p.h} />
+                <img src={coverOf(p)} alt="" width={photosOf(p).length ? 1400 : p.w} height={photosOf(p).length ? 1400 : p.h} />
               </Link>
               <div className="cart-name">
                 <Link href={`/merch/${p.slug}`}><b>{p.name}</b></Link>

@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { LINES, MERCH, TYPES, usd, type Merch, type MerchType } from "@/lib/merch";
+import { coverOf, LINES, MERCH, photosOf, TYPES, usd, type Merch, type MerchType } from "@/lib/merch";
 
 export function MerchCard({ p }: { p: Merch }) {
   return (
     <Link href={`/merch/${p.slug}`} className="mcard" data-line={p.line}>
-      <span className="mimg">
+      <span className={`mimg${photosOf(p).length ? " photo" : ""}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.image} alt={`DarkWire ${p.name}`} width={p.w} height={p.h} loading="lazy" />
+        <img src={coverOf(p)} alt={`DarkWire ${p.name}`} width={photosOf(p).length ? 1400 : p.w} height={photosOf(p).length ? 1400 : p.h} loading="lazy" />
       </span>
       <span className="mrow">
         <b>{p.name}</b>

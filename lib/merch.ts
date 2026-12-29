@@ -68,6 +68,41 @@ export const LINES: { line: Line; title: string; text: string }[] = [
   { line: "Green", title: "Green edition", text: "Straight off the circuit board." },
 ];
 
+// Printful's own product photos, served from the cockpit under /merch/photos/. The number is how many each product has;
+// products without photos show the drawn design instead.
+export const PHOTOS: Record<string, number> = {
+  "name-pad": 1,
+  "patch-pad": 1,
+  "single-wire-mat-cyan": 1,
+  "single-wire-mat-red": 1,
+  "single-wire-mat-green": 1,
+  "name-mug-cyan": 3,
+  "name-mug-red": 3,
+  "name-mug-green": 3,
+  "patch-mug": 3,
+  "sticker-sheet-simple": 1,
+  "sticker-sheet-objects": 1,
+  "name-tee": 6,
+  "logo-tee": 6,
+  "patch-tee": 6,
+  "blood-moon-mat": 1,
+  "blood-moon-mug": 3,
+  "the-wires-mat": 1,
+  "the-wires-mug": 3,
+  "shattered-pad": 1,
+  "sticker-sheet-red": 1,
+  "server-hall-mat": 1,
+  "lightning-pad": 1,
+  "lightning-mug": 3,
+  "sticker-sheet-cyan": 1,
+  "circuit-mat": 1,
+  "circuit-mug": 3,
+  "the-army-pad": 1,
+  "sticker-sheet-green": 1,
+};
+export const photosOf = (p: Merch) => Array.from({ length: PHOTOS[p.slug] || 0 }, (_, i) => `/merch/photos/${p.slug}-${i + 1}.jpg`);
+export const coverOf = (p: Merch) => photosOf(p)[0] || p.image;
+
 export const merch = (slug: string) => MERCH.find((p) => p.slug === slug);
 export const priceOf = (p: Merch, size?: string) => TYPES[p.type].price + (p.type === "tee" && size ? SIZE_EXTRA[size] || 0 : 0);
 export const usd = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`);

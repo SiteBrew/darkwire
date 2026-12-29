@@ -7,7 +7,11 @@ const config: NextConfig = {
   // Buyers' downloads come from the cockpit (which checks the signed link), served under DarkWire's own address
   async rewrites() {
     const base = (process.env.DW_DOWNLOAD_BASE || "https://sitebrew-cockpit.vercel.app").replace(/\/$/, "");
-    return [{ source: "/download/:slug/:exp/:sig", destination: `${base}/api/public/dw/download/:slug/:exp/:sig` }];
+    return [
+      { source: "/download/:slug/:exp/:sig", destination: `${base}/api/public/dw/download/:slug/:exp/:sig` },
+      // Printful's merch photos, kept in the cockpit
+      { source: "/merch/photos/:file", destination: `${base}/api/public/dw/merch-photo/:file` },
+    ];
   },
   async headers() {
     return [

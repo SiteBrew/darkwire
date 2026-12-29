@@ -471,3 +471,12 @@ button.chip { background: transparent; cursor: pointer; min-height: 40px; }
   .mbanner > span { padding: 24px; }
   .mbanner::after { background: linear-gradient(0deg, rgba(10, 10, 10, 0.95) 30%, rgba(10, 10, 10, 0.45)); }
 }
+
+/* merch photos from Printful */
+.mimg.photo, .mart.photo { background: #f3f4f5; }
+.mimg.photo img { object-fit: cover; }
+.mgal { display: grid; gap: 12px; }
+.mthumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.mthumbs button { width: 64px; height: 64px; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #050607; cursor: pointer; }
+.mthumbs button.on { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
+.mthumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }

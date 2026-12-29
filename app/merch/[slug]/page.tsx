@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { MerchBuy } from "@/components/MerchBuy";
 import { MerchCard } from "@/components/MerchGrid";
-import { FREE_OVER, MERCH, merch, SHIPPING, SIZE_CHART, TYPES, usd } from "@/lib/merch";
+import { MerchGallery } from "@/components/MerchGallery";
+import { coverOf, FREE_OVER, MERCH, merch, photosOf, SHIPPING, SIZE_CHART, TYPES, usd } from "@/lib/merch";
 import { merchOn } from "@/lib/merch-server";
 import { seoTitle, SITE, SITE_URL } from "@/lib/site";
 
@@ -28,10 +29,7 @@ export default async function MerchProduct({ params }: { params: Promise<{ slug:
     <article data-line={p.line}>
       <section className="pdp-hero">
         <div className="wrap pdp-grid mpdp">
-          <div className={`mart ${p.type}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.image} alt={`DarkWire ${p.name}`} width={p.w} height={p.h} fetchPriority="high" />
-          </div>
+          <MerchGallery images={[...photosOf(p), p.image]} alt={`DarkWire ${p.name}`} type={p.type} w={p.w} h={p.h} />
           <div className="pdp-info">
             <nav className="meta crumbs" aria-label="Breadcrumb">
               <Link href="/merch">Merch</Link> <span>/</span> {t.one}
@@ -67,7 +65,7 @@ export default async function MerchProduct({ params }: { params: Promise<{ slug:
       </section>
       <JsonLd
         data={[{
-          "@context": "https://schema.org", "@type": "Product", name: `DarkWire ${p.name}`, description: p.blurb, image: `${SITE_URL}${p.image}`, sku: p.printful, url, brand: { "@type": "Brand", name: SITE.name },
+          "@context": "https://schema.org", "@type": "Product", name: `DarkWire ${p.name}`, description: p.blurb, image: `${SITE_URL}${coverOf(p)}`, sku: p.printful, url, brand: { "@type": "Brand", name: SITE.name },
           offers: { "@type": "Offer", price: t.price.toFixed(2), priceCurrency: "USD", availability: "https://schema.org/InStock", url, seller: { "@type": "Organization", name: SITE.name }, shippingDetails: { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: SHIPPING, currency: "USD" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" } } },
         }]}
       />
