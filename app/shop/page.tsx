@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { NewsletterForm } from "@/components/Newsletter";
+import { merchOn } from "@/lib/merch-server";
 import { liveProducts, PRODUCTS } from "@/lib/products";
 import { SITE_URL } from "@/lib/site";
 
@@ -52,6 +53,21 @@ export default function Shop() {
           </div>
         </div>
       </section>
+      {merchOn() && (
+        <section className="section">
+          <div className="wrap">
+            <Link href="/merch" className="mbanner">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/merch/blood-moon-mat.jpg" alt="" width={1600} height={800} loading="lazy" />
+              <span>
+                <b>The merch is here.</b>
+                <span>Desk mats, mugs, stickers and shirts in cyan, red and green.</span>
+                <span className="btn solid">See the merch</span>
+              </span>
+            </Link>
+          </div>
+        </section>
+      )}
       <section className="section">
         <div className="wrap glist">
           {PRODUCTS.map((p) => (

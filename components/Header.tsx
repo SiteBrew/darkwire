@@ -2,19 +2,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { CartLink } from "./Cart";
 import { Icon } from "./Icons";
 import { Mark, Wordmark } from "./Mark";
 
-const NAV = [
+const LINKS = [
   { href: "/news", label: "News" },
   { href: "/guides", label: "Guides" },
   { href: "/shop", label: "Shop" },
   { href: "/about", label: "How we verify" },
 ];
 
-export function Header() {
+export function Header({ merch = false }: { merch?: boolean }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const NAV = merch ? LINKS.flatMap((l) => (l.href === "/shop" ? [l, { href: "/merch", label: "Merch" }] : [l])) : LINKS;
   return (
     <header className="header">
       <div className="wrap">
@@ -34,6 +36,7 @@ export function Header() {
         <Link href="/newsletter" className="btn">
           Get the wire
         </Link>
+        {merch && <CartLink />}
         <button className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
           <Icon name="menu" />
         </button>

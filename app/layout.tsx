@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { Ticker } from "@/components/Ticker";
 import { getFeed, getSocials } from "@/lib/feed";
+import { merchOn } from "@/lib/merch-server";
 import { SITE, SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -56,9 +57,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Skip to content
         </a>
         <Ticker stories={stories} />
-        <Header />
+        <Header merch={merchOn()} />
         <main id="main">{children}</main>
-        <Footer />
+        <Footer merch={merchOn()} />
         <JsonLd data={[org, site]} />
         <Analytics />
       </body>

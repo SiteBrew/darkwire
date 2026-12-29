@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { merchOn } from "@/lib/merch-server";
 
 export const metadata: Metadata = { title: "Terms of Use", description: "The terms for using DarkWire Media's website and products.", alternates: { canonical: "/terms" } };
 
@@ -16,6 +17,12 @@ export default function Terms() {
         <h2>Digital products</h2>
         <p>Digital products are for your personal or internal business use and may not be resold or redistributed. Payments are processed securely by Stripe; DarkWire never sees or stores your card details. After checkout you get instant access to your download page, which you can return to anytime.</p>
         <p>Because downloads are instant, sales are final. If a file doesn&apos;t work or isn&apos;t what was described, email support@darkwire-media.com and we&apos;ll fix it or refund you.</p>
+        {merchOn() && (
+          <>
+            <h2>Merch</h2>
+            <p>Merch is printed to order and shipped within the United States. Payment is handled by Stripe. What we do about damaged, wrong or missing orders is on our <a href="/shipping">shipping and returns</a> page. Colors can print slightly different from what you see on screen.</p>
+          </>
+        )}
         <h2>Links</h2>
         <p>We link to other websites for sourcing and reference. We&apos;re not responsible for their content.</p>
         <h2>Contact</h2>

@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 import { FollowIcons } from "./Follow";
 import { Mark, Wordmark } from "./Mark";
 
-export function Footer() {
+export function Footer({ merch = false }: { merch?: boolean }) {
   return (
     <footer className="footer">
       <div className="wrap">
@@ -37,6 +37,7 @@ export function Footer() {
               <li><Link href="/guides">Guides</Link></li>
               <li><Link href="/guides/ai-glossary">AI glossary</Link></li>
               <li><Link href="/shop">Shop</Link></li>
+              {merch && <li><Link href="/merch">Merch</Link></li>}
               <li><Link href="/newsletter">Newsletter</Link></li>
             </ul>
           </div>
@@ -46,6 +47,7 @@ export function Footer() {
               <li><Link href="/about">How we verify</Link></li>
               <li><Link href="/privacy">Privacy</Link></li>
               <li><Link href="/terms">Terms</Link></li>
+              {merch && <li><Link href="/shipping">Shipping &amp; returns</Link></li>}
               <li><Link href="/data-deletion">Data deletion</Link></li>
               <li><a href="/feed.xml">RSS feed</a></li>
               <li><a href={`mailto:${SUPPORT_EMAIL}`}>Contact &amp; support</a></li>
