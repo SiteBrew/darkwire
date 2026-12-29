@@ -39,6 +39,20 @@ export default function Shop() {
         </div>
       </section>
       <section className="section">
+        <div className="wrap">
+          <div className="course-teaser">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/courses/scam-proof-family/hero.jpg" alt="The Scam-Proof Family Course" width={1000} height={1250} loading="lazy" />
+            <div>
+              <div className="kicker">New · Interactive course</div>
+              <h2 style={{ fontSize: "clamp(26px, 3.4vw, 38px)" }}>The Scam-Proof Family Course</h2>
+              <p style={{ color: "var(--soft)", margin: "10px 0 18px", maxWidth: 620 }}>Practice on a scam simulator, catch AI fakes and lock down every account with your family, hosted by Patch. Opening soon: the waitlist gets first access and the founding price.</p>
+              <Link className="btn solid" href="/courses/scam-proof-family">See the course</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="section">
         <div className="wrap glist">
           {PRODUCTS.map((p) => (
             <div key={p.slug} className="product" id={p.slug}>

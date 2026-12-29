@@ -367,3 +367,11 @@ a.product:hover { transform: translateY(-3px); }
   .buybar { display: flex; }
   body:has(.buybar) { padding-bottom: 76px; }
 }
+
+/* course pages */
+.course-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 48px; align-items: start; }
+.course-host { position: sticky; top: 96px; }
+@media (max-width: 860px) { .course-split { grid-template-columns: 1fr; } .course-host { position: static; max-width: 420px; } }
+.course-teaser { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: center; border: 1px solid rgba(var(--cyan-r), 0.35); border-radius: var(--radius); padding: 22px; background: var(--panel); }
+.course-teaser img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); display: block; }
+@media (max-width: 700px) { .course-teaser { grid-template-columns: 1fr; } }
