@@ -33,7 +33,7 @@ export async function stripe(method: "GET" | "POST", path: string, body?: Obj, i
     signal: AbortSignal.timeout(20000),
   });
   const j = (await r.json().catch(() => ({}))) as Obj;
-  if (!r.ok) throw Object.assign(new Error(`Stripe ${r.status}: ${j.error?.code || j.error?.type || "error"} ${j.error?.param || ""}`.trim()), { status: r.status });
+  if (!r.ok) throw Object.assign(new Error(`Stripe ${r.status}: ${j.error?.code || j.error?.type || "error"} ${j.error?.param || ""} ${String(j.error?.message || "").replace(/(sk|rk|pk)_(live|test)_[A-Za-z0-9*]+/g, "[key]").slice(0, 300)}`.trim()), { status: r.status });
   return j;
 }
 
