@@ -36,7 +36,8 @@ export function Footer({ merch = false }: { merch?: boolean }) {
             <ul>
               <li><Link href="/guides">Guides</Link></li>
               <li><Link href="/guides/ai-glossary">AI glossary</Link></li>
-              <li><Link href="/shop">Shop</Link></li>
+              <li><Link href="/courses">Courses</Link></li>
+              <li><Link href="/shop/ebooks">Ebooks</Link></li>
               {merch && <li><Link href="/merch">Merch</Link></li>}
               <li><Link href="/newsletter">Newsletter</Link></li>
             </ul>

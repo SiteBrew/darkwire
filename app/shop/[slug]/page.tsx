@@ -90,7 +90,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
           <div className="pdp-info">
             <nav className="meta crumbs" aria-label="Breadcrumb">
-              <Link href="/shop">Shop</Link> <span>/</span> {p.kind}
+              <Link href="/shop">Shop</Link> <span>/</span> <Link href="/shop/ebooks">Ebooks</Link> <span>/</span> {p.kind}
             </nav>
             <h1>{p.title}</h1>
             <p className="lead">{p.blurb}</p>
