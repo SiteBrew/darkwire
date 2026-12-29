@@ -39,6 +39,7 @@ export async function POST(req: Request) {
       shipping_address_collection: { allowed_countries: ["US"] },
       shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: ship ? "Standard shipping" : "Free shipping", fixed_amount: { amount: Math.round(ship * 100), currency: "usd" }, tax_behavior: "exclusive", tax_code: "txcd_92010001" } }],
       automatic_tax: { enabled: true }, // collects nothing until a state is registered in Stripe Tax
+      managed_payments: { enabled: false }, // Stripe turns Managed Payments on by default; it is for digital goods and refuses custom_text
       custom_text: { shipping_address: { message: "We ship within the United States. Each item is printed after you order." } },
       metadata: { kind: "merch", cart: packCart(items) },
       payment_intent_data: { description: "DarkWire merch", metadata: { kind: "merch" } },
